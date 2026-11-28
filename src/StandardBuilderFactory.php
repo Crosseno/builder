@@ -140,7 +140,7 @@ final readonly class StandardBuilderFactory
                 new LeakageClueValidator($languageServices),
             ]),
             new DeterministicClueSelector(new DifficultyClueScorer()),
-            new StandardClueSetValidator(),
+            new StandardClueSetValidator($languageServices),
         );
     }
 }

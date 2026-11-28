@@ -5,7 +5,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.5",
-        "crosseno/clues": "^0.1",
+        "crosseno/clues": "^0.1.2",
         "crosseno/core": "^0.1",
         "crosseno/generator": "^0.1",
         "crosseno/learning": "^0.1",

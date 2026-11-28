@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 - 2026-11-28
+
+- Wire clue-language leakage services into `StandardClueSetValidator` in `StandardBuilderFactory` to enforce cross-entry clue leakage validation; require `crosseno/clues` `^0.1.2` and report Builder version `0.1.2`.
+
 ## Unreleased
 
 - Add the initial deterministic production builder workflow.

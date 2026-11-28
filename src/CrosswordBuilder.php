@@ -51,7 +51,7 @@ use Crosseno\Lexicon\Language\LanguageMatchingPolicy;
 
 final readonly class CrosswordBuilder implements BuilderInterface
 {
-    public const VERSION = '0.1.1';
+    public const VERSION = '0.1.2';
     public const KEY_ALGORITHM = 'crosseno-publication-key-v1';
 
     public function __construct(
