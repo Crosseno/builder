@@ -27,7 +27,8 @@ final readonly class EligibilityBuilder
             $exclusions[$key->coreKey->value] = $key;
         }
         ksort($exclusions, SORT_STRING);
-        $clueCoverage = [new LanguageFilter($request->clueLanguage, LanguageMatchingPolicy::Exact)];
+        $isLearning = $request->clueMode === ClueMode::Learning || $request->answerLanguage->value !== $request->clueLanguage->value;
+        $clueCoverage = $isLearning ? [] : [new LanguageFilter($request->clueLanguage, LanguageMatchingPolicy::Exact)];
         $constraints = new CandidateConstraints(
             $request->difficulty->answerRange(),
             UnknownValuePolicy::Exclude,
@@ -38,7 +39,7 @@ final readonly class EligibilityBuilder
             [],
             EmptyFilterSemantics::MatchAll,
             $clueCoverage,
-            EmptyFilterSemantics::MatchNone,
+            $isLearning ? EmptyFilterSemantics::MatchAll : EmptyFilterSemantics::MatchNone,
             array_values($exclusions),
             $request->themes(),
             $request->themes() === [] ? EmptyFilterSemantics::MatchAll : EmptyFilterSemantics::MatchNone,
@@ -48,7 +49,7 @@ final readonly class EligibilityBuilder
         $solver = $pack->answerPack->lexicon();
         $allowedClues = null;
         $eligibleAnswers = $pack->answerPack->manifest()->recordCount;
-        if ($request->clueMode === ClueMode::Learning || $request->answerLanguage->value !== $request->clueLanguage->value) {
+        if ($isLearning) {
             if ($pack->learningPack === null || $request->proficiency === null) {
                 throw new BuilderException('Resolved bilingual build lacks a learning pack or proficiency.');
             }
